@@ -4,4 +4,5 @@ One page for every WorkingNotion resource: free Pip & Mia science kits (EP.01–
 
 - Live: https://biojelly87.github.io/workingnotion/
 - `kits/` holds the six free science kit PDFs served directly from this site.
-- Static HTML/CSS only, served with GitHub Pages (`main` / root).
+- Static HTML/CSS only. GitHub Pages publishes from the `gh-pages` branch (kept in sync with `main`).
+- To update: edit `main`, then `git push origin main:gh-pages`.

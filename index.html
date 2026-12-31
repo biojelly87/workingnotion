@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WorkingNotion · 모든 자료를 한곳에</title>
+<meta name="description" content="엄마표 영어·과학 워크북, 굿노트 플래너, 한국어 학습서를 한곳에 모았어요.">
+<meta name="theme-color" content="#FAF7F2">
+<meta property="og:title" content="WorkingNotion">
+<meta property="og:description" content="엄마표 영어·과학 워크북, 굿노트 플래너, 한국어 학습서를 한곳에 모았어요.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF7F2'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' text-anchor='middle' fill='%23F2705B'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FAF7F2;
+    --paper:#FFFFFF;
+    --ink:#24303F;
+    --muted:#5F6B7A;
+    --line:#ECE4D8;
+    --coral:#F2705B;
+    --coral-soft:#FDECE6;
+    --blue:#3F7FB0;
+    --blue-soft:#E9F2F9;
+    --yellow-soft:#FFF3D6;
+    --mint-soft:#E6F4EE;
+    --lilac-soft:#F1ECFA;
+    --shadow:0 1px 2px rgba(36,48,63,.05), 0 6px 18px rgba(36,48,63,.06);
+    --shadow-hover:0 2px 4px rgba(36,48,63,.06), 0 12px 26px rgba(36,48,63,.10);
+    --radius:22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 420px at 12% -6%, #FFF1E8 0%, rgba(255,241,232,0) 60%),
+      radial-gradient(800px 420px at 92% 4%, #E9F2F9 0%, rgba(233,242,249,0) 62%),
+      var(--bg);
+    background-attachment:fixed;
+    line-height:1.55;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent;}
+  img{display:block; max-width:100%;}
+
+  .wrap{width:100%; max-width:760px; margin:0 auto; padding:0 18px 40px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:38px 4px 14px; text-align:center; position:relative;}
+  .flags{display:flex; justify-content:center; gap:6px; margin-bottom:20px;}
+  .flags svg{width:min(300px, 78vw); height:auto;}
+  .avatars{display:flex; justify-content:center; align-items:center; margin-bottom:14px;}
+  .avatar{
+    width:78px; height:78px; border-radius:50%; object-fit:cover;
+    border:4px solid #FFF; box-shadow:0 4px 14px rgba(36,48,63,.14);
+    background:#fff;
+  }
+  .avatar + .avatar{margin-left:-18px;}
+  .avatar.pip{transform:translateY(3px);}
+  .eyebrow{
+    font-family:"Fredoka","Noto Sans KR",sans-serif;
+    font-weight:600; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--coral); margin-bottom:4px;
+  }
+  h1{
+    font-family:"Fredoka","Noto Sans KR",sans-serif;
+    font-weight:700; font-size:clamp(2.1rem, 8.4vw, 2.75rem);
+    letter-spacing:-.01em; line-height:1.12; color:var(--ink);
+  }
+  .tagline{
+    margin:12px auto 0; max-width:440px;
+    font-size:1rem; font-weight:500; color:var(--muted); line-height:1.65;
+  }
+
+  /* ---------- Sections ---------- */
+  .section{margin-top:34px;}
+  .section-head{padding:0 4px; margin-bottom:14px;}
+  .section-head h2{
+    font-size:1.13rem; font-weight:800; letter-spacing:-.01em; line-height:1.35;
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .section-head .emoji{font-size:1.2rem; line-height:1;}
+  .section-sub{margin-top:4px; font-size:.86rem; color:var(--muted); font-weight:500; padding-left:30px;}
+
+  .grid{display:grid; gap:10px;}
+
+  /* ---------- Cards (links) ---------- */
+  .card{
+    display:flex; align-items:center; gap:12px;
+    min-height:64px; padding:13px 16px;
+    background:var(--paper); border:1px solid var(--line);
+    border-radius:18px; box-shadow:var(--shadow);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:var(--shadow-hover); border-color:#E0D5C5;}
+  .card:active{transform:translateY(0);}
+  .card:focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+
+  .badge{
+    flex:0 0 auto; min-width:54px; height:38px; padding:0 10px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border-radius:12px;
+    font-family:"Fredoka","Noto Sans KR",sans-serif; font-weight:600; font-size:.86rem; letter-spacing:.02em;
+  }
+  .badge.coral{background:var(--coral-soft); color:#C8513E;}
+  .badge.blue{background:var(--blue-soft); color:#2E6490;}
+  .badge.yellow{background:var(--yellow-soft); color:#93660F;}
+  .badge.mint{background:var(--mint-soft); color:#2C7257;}
+  .badge.lilac{background:var(--lilac-soft); color:#6448A6;}
+
+  .ico{
+    flex:0 0 auto; width:38px; height:38px; border-radius:12px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:1.08rem; line-height:1;
+  }
+  .ico.coral{background:var(--coral-soft);}
+  .ico.blue{background:var(--blue-soft);}
+  .ico.yellow{background:var(--yellow-soft);}
+  .ico.mint{background:var(--mint-soft);}
+  .ico.lilac{background:var(--lilac-soft);}
+
+  .card-body{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .card-title{font-weight:700; font-size:.99rem; line-height:1.35; letter-spacing:-.01em;}
+  .card-meta{font-size:.8rem; color:var(--muted); font-weight:500; line-height:1.4;}
+  .go{
+    flex:0 0 auto; display:inline-flex; align-items:center; gap:2px;
+    font-size:.8rem; font-weight:700; color:var(--coral);
+    white-space:nowrap;
+  }
+  .go.blue{color:var(--blue);}
+  .go .arrow{font-size:.95rem; line-height:1;}
+
+  .price{
+    flex:0 0 auto; font-family:"Fredoka","Noto Sans KR",sans-serif;
+    font-weight:600; font-size:.86rem; color:#C8513E;
+    background:var(--coral-soft); padding:5px 10px; border-radius:999px; white-space:nowrap;
+  }
+
+  /* kit cards */
+  .card.kit{padding:13px 14px 13px 13px;}
+  .card.kit .card-title{font-size:1rem;}
+
+  /* big primary button */
+  .btn-primary{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:56px; padding:14px 18px; margin-bottom:10px;
+    background:var(--coral); color:#FFF; border-radius:18px;
+    font-weight:800; font-size:1rem; letter-spacing:-.01em;
+    box-shadow:0 8px 18px rgba(242,112,91,.28);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.03); box-shadow:0 12px 24px rgba(242,112,91,.32);}
+  .btn-primary:active{transform:translateY(0);}
+  .btn-primary:focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+  .btn-primary .arrow{font-size:1.1rem;}
+
+  /* mini link */
+  .mini-link{
+    display:inline-flex; align-items:center; gap:4px;
+    margin:10px 6px 0; min-height:32px;
+    font-size:.84rem; font-weight:600; color:var(--blue);
+    text-decoration:underline; text-decoration-color:rgba(63,127,176,.35); text-underline-offset:3px;
+  }
+  .mini-link:hover{text-decoration-color:var(--blue);}
+
+  /* divider */
+  .divider{
+    display:flex; align-items:center; gap:12px;
+    margin:36px 4px 0; color:#B9AC99; font-size:.72rem; letter-spacing:.2em;
+  }
+  .divider::before, .divider::after{content:""; flex:1; height:1px; background:var(--line);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:44px; padding:22px 10px 6px; text-align:center;
+    border-top:1px dashed var(--line);
+  }
+  footer p{font-size:.78rem; color:#8A93A0; font-weight:500; line-height:1.6;}
+  footer .heart{color:var(--coral);}
+
+  /* ---------- Responsive ---------- */
+  @media (min-width:640px){
+    .wrap{padding:0 28px 48px;}
+    .hero{padding-top:52px;}
+    .grid.two{grid-template-columns:1fr 1fr;}
+    .card:hover .go .arrow{transform:translateX(2px);}
+    .go .arrow{transition:transform .16s ease; display:inline-block;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="flags" aria-hidden="true">
+      <svg viewBox="0 0 300 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 1 Q150 14 296 1" stroke="#D9CDBB" stroke-width="1.6" fill="none"/>
+        <path d="M22 2.2 L44 4.4 L33 19 Z" fill="#F7B36A"/>
+        <path d="M62 5.2 L84 6.8 L73 21 Z" fill="#F28C7C"/>
+        <path d="M104 7.8 L126 8.8 L115 22 Z" fill="#8FC1E3"/>
+        <path d="M148 9.4 L170 9.4 L159 22 Z" fill="#F7D06B"/>
+        <path d="M192 8.8 L214 7.8 L203 22 Z" fill="#A9D8C3"/>
+        <path d="M234 6.8 L256 5.2 L245 21 Z" fill="#C3B1E8"/>
+        <path d="M274 4.4 L296 2.2 L285 19 Z" fill="#F28C7C"/>
+      </svg>
+    </div>
+    <div class="avatars">
+      <img class="avatar mia" src="assets/mia.jpg" alt="Mia — 호기심 많은 과학 탐험가" width="78" height="78">
+      <img class="avatar pip" src="assets/pip.jpg" alt="Pip — 엉뚱한 실험 친구" width="78" height="78">
+    </div>
+    <p class="eyebrow">Learn · Play · Create</p>
+    <h1>WorkingNotion</h1>
+    <p class="tagline">엄마표 영어·과학 워크북, 굿노트 플래너, 한국어 학습서를 한곳에 모았어요.</p>
+  </header>
+
+  <!-- 1. Science kits -->
+  <section class="section" id="science-kits">
+    <div class="section-head">
+      <h2><span class="emoji">🔬</span> Pip &amp; Mia 엄마표 영어 과학 무료 키트</h2>
+      <p class="section-sub">집에서 바로 따라 하는 과학 실험 · EP.01–06 PDF</p>
+    </div>
+    <div class="grid two">
+      <a class="card kit" href="kits/ep01-volcano-science-kit.pdf" download>
+        <span class="badge coral">EP.01</span>
+        <span class="card-body">
+          <span class="card-title">화산 폭발</span>
+          <span class="card-meta">Pip · 과학 실험 키트 PDF</span>
+        </span>
+        <span class="go">PDF <span class="arrow">↓</span></span>
+      </a>
+      <a class="card kit" href="kits/ep02-clouds-science-kit.pdf" download>
+        <span class="badge blue">EP.02</span>
+        <span class="card-body">
+          <span class="card-title">구름은 왜 떠 있을까?</span>
+          <span class="card-meta">Pip · 과학 실험 키트 PDF</span>
+        </span>
+        <span class="go">PDF <span class="arrow">↓</span></span>
+      </a>
+      <a class="card kit" href="kits/ep03-sky-science-kit.pdf" download>
+        <span class="badge yellow">EP.03</span>
+        <span class="card-body">
+          <span class="card-title">하늘은 왜 파랄까?</span>
+          <span class="card-meta">Mia · 과학 실험 키트 PDF</span>
+        </span>
+        <span class="go">PDF <span class="arrow">↓</span></span>
+      </a>
+      <a class="card kit" href="kits/ep04-magic-milk-science-kit.pdf" download>
+        <span class="badge coral">EP.04</span>
+        <span class="card-body">
+          <span class="card-title">우유 마법 무지개</span>
+          <span class="card-meta">Mia · 과학 실험 키트 PDF</span>
+        </span>
+        <span class="go">PDF <span class="arrow">↓</span></span>
+      </a>
+      <a class="card kit" href="kits/ep05-walking-water-science-kit.pdf" download>
+        <span class="badge mint">EP.05</span>
+        <span class="card-body">
+          <span class="card-title">키친타월 무지개 다리</span>
+          <span class="card-meta">Pip · 과학 실험 키트 PDF</span>
+        </span>
+        <span class="go">PDF <span class="arrow">↓</span></span>
+      </a>
+      <a class="card kit" href="kits/ep06-ice-fishing-science-kit.pdf" download>
+        <span class="badge blue">EP.06</span>
+        <span class="card-body">
+          <span class="card-title">실로 얼음 낚시</span>
+          <span class="card-meta">Mia · 과학 실험 키트 PDF</span>
+        </span>
+        <span class="go">PDF <span class="arrow">↓</span></span>
+      </a>
+    </div>
+    <a class="mini-link" href="https://blog.naver.com/biojelly/224537649595" target="_blank" rel="noopener">EP.01 화산 폭발, 블로그에서 후기 보기 <span aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- 2. Postype -->
+  <section class="section" id="postype">
+    <div class="section-head">
+      <h2><span class="emoji">🛍️</span> 포스타입 디지털 상품</h2>
+      <p class="section-sub">바로 내려받아 쓰는 굿노트 플래너 · 전자책 · 세트</p>
+    </div>
+    <a class="btn-primary" href="https://www.postype.com/@workingnotion" target="_blank" rel="noopener">
+      WorkingNotion 채널 홈 <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="grid">
+      <a class="card" href="https://www.postype.com/@workingnotion/post/24055994" target="_blank" rel="noopener">
+        <span class="ico coral" aria-hidden="true">📒</span>
+        <span class="card-body">
+          <span class="card-title">굿노트 엄마표 플래너</span>
+          <span class="card-meta">학습·루틴 기록과 스티커를 담은 굿노트 플래너</span>
+        </span>
+        <span class="price">4,900원</span>
+      </a>
+      <a class="card" href="https://www.postype.com/@workingnotion/post/24056394" target="_blank" rel="noopener">
+        <span class="ico blue" aria-hidden="true">📘</span>
+        <span class="card-body">
+          <span class="card-title">워킹맘 교육 로드맵 전자책</span>
+          <span class="card-meta">영어유치원 7세, 한글 독서 독립까지 담은 로드맵</span>
+        </span>
+        <span class="price">7,900원</span>
+      </a>
+      <a class="card" href="https://www.postype.com/@workingnotion/post/24056648" target="_blank" rel="noopener">
+        <span class="ico yellow" aria-hidden="true">🎁</span>
+        <span class="card-body">
+          <span class="card-title">올인원 세트 번들</span>
+          <span class="card-meta">전자책 + 플래너 + 스티커를 한 번에 담은 세트</span>
+        </span>
+        <span class="price">9,900원</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. Amazon KDP & audio -->
+  <section class="section" id="books">
+    <div class="section-head">
+      <h2><span class="emoji">📚</span> 아마존 KDP 도서 &amp; 무료 오디오</h2>
+      <p class="section-sub">해외 독자를 위한 영어·한국어 워크북과 오디오 학습</p>
+    </div>
+    <div class="grid two">
+      <a class="card" href="https://www.amazon.com/dp/B0HXXPMR8C" target="_blank" rel="noopener">
+        <span class="ico lilac" aria-hidden="true">🧩</span>
+        <span class="card-body">
+          <span class="card-title">Math Mazes for Kids Ages 5–7</span>
+          <span class="card-meta">Amazon KDP · 수학 미로 놀이북</span>
+        </span>
+        <span class="go blue"><span class="arrow">→</span></span>
+      </a>
+      <a class="card" href="https://www.amazon.com/dp/B0HXD42K7R" target="_blank" rel="noopener">
+        <span class="ico mint" aria-hidden="true">✏️</span>
+        <span class="card-body">
+          <span class="card-title">Korean Workbook for Kids (Book 2)</span>
+          <span class="card-meta">Amazon KDP · 우리말 배우기 워크북</span>
+        </span>
+        <span class="go blue"><span class="arrow">→</span></span>
+      </a>
+      <a class="card" href="https://biojelly87.github.io/kdrama-audio/" target="_blank" rel="noopener">
+        <span class="ico coral" aria-hidden="true">🎧</span>
+        <span class="card-body">
+          <span class="card-title">K-Drama Korean 무료 오디오</span>
+          <span class="card-meta">드라마 속 표현을 귀로 배우는 오디오</span>
+        </span>
+        <span class="go"><span class="arrow">→</span></span>
+      </a>
+      <a class="card" href="https://biojelly87.github.io/ktravel-audio/" target="_blank" rel="noopener">
+        <span class="ico blue" aria-hidden="true">🎧</span>
+        <span class="card-body">
+          <span class="card-title">K-Travel &amp; Café Korean 무료 오디오</span>
+          <span class="card-meta">여행·카페에서 바로 쓰는 표현 오디오</span>
+        </span>
+        <span class="go"><span class="arrow">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Free tools & channels -->
+  <section class="section" id="tools">
+    <div class="section-head">
+      <h2><span class="emoji">🧰</span> 무료 학습 도구 &amp; 채널</h2>
+      <p class="section-sub">매일 들러 볼 WorkingNotion의 공간들</p>
+    </div>
+    <div class="grid">
+      <a class="card" href="https://printspark.site/" target="_blank" rel="noopener">
+        <span class="ico yellow" aria-hidden="true">🖨️</span>
+        <span class="card-body">
+          <span class="card-title">PrintSpark</span>
+          <span class="card-meta">무료 학습 도구 허브 · 학습지 바로 만들기</span>
+        </span>
+        <span class="go blue"><span class="arrow">→</span></span>
+      </a>
+      <a class="card" href="https://blog.naver.com/biojelly" target="_blank" rel="noopener">
+        <span class="ico mint" aria-hidden="true">📝</span>
+        <span class="card-body">
+          <span class="card-title">네이버 블로그 · 워킹노션</span>
+          <span class="card-meta">엄마표 교육·워크북 이야기</span>
+        </span>
+        <span class="go blue"><span class="arrow">→</span></span>
+      </a>
+      <a class="card" href="https://www.threads.com/@biojelly_workingnotion" target="_blank" rel="noopener">
+        <span class="ico lilac" aria-hidden="true">💬</span>
+        <span class="card-body">
+          <span class="card-title">스레드 @biojelly_workingnotion</span>
+          <span class="card-meta">새 자료 소식 · 짧은 육아 기록</span>
+        </span>
+        <span class="go blue"><span class="arrow">→</span></span>
+      </a>
+      <a class="card" href="https://workingnotion.tistory.com/" target="_blank" rel="noopener">
+        <span class="ico blue" aria-hidden="true">📖</span>
+        <span class="card-body">
+          <span class="card-title">티스토리</span>
+          <span class="card-meta">엄마표 영어·육아 기록</span>
+        </span>
+        <span class="go blue"><span class="arrow">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© WorkingNotion · Made with love for curious kids &amp; busy parents.</p>
+  </footer>
+
+</div>
+</body>
+</html>
